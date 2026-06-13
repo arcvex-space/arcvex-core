@@ -15,8 +15,6 @@ const UserSchema = new mongoose.Schema(
   { timestamps: true }
 )
 
-UserSchema.index({ email: 1 })
-
 UserSchema.set('toJSON', {
   transform(doc, ret) {
     delete ret.passwordHash

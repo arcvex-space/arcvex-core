@@ -9,7 +9,7 @@ export default async function DashboardPage() {
     <div className="p-8">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-white mb-1">
-          Olá, {session.user.name} 👋
+          Olá, {session?.user?.name ?? 'usuário'} 👋
         </h1>
         <p className="text-zinc-500 text-sm">Bem-vindo ao Arcvex Core.</p>
       </div>
