@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+:root {
+  --kn-brand-primary: #6366f1;
+  --kn-brand-action: #4f46e5;
+  --kn-brand-accent: #c084fc;
+  --kn-surface-base: #09090b;
+  --kn-surface-default: #18181b;
+  --kn-surface-raised: #222225;
+  --kn-text-heading: #ffffff;
+  --kn-text-body: #e4e4e8;
+  --kn-text-muted: #71717a;
+  --kn-border-default: rgba(255, 255, 255, 0.1);
+}
