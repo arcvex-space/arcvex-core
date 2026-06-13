@@ -12,7 +12,7 @@ Rotas protegidas do Core. Layout com sidebar estática na Fase 1; dinâmica (mó
 # Current State
 **Fase 1 completa:**
 - `layout.jsx` — Server Component com sidebar estática, logout via Server Action
-- `page.jsx` — dashboard home com StatCards e checklist de progresso
+- `dashboard/page.jsx` — home com StatCards e checklist (rota `/dashboard`)
 - `settings/page.jsx` — cards de navegação para sub-settings
 - `settings/users/page.jsx` — tabela server-side com roles e status badges
 - `settings/roles/page.jsx` — grid com permissões e badge Sistema (amber)

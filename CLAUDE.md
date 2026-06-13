@@ -12,7 +12,7 @@ Arcvex Core App — plataforma modular open-source. Este repositório é o núcl
 **Fase 1 completa — Core App funcional**
 
 Infraestrutura:
-- `package.json` · `next.config.js` (security headers) · `middleware.js` (Edge-safe)
+- `package.json` · `next.config.js` (security headers) · `proxy.js` (Edge-safe, Next.js 16)
 - `.env.local` necessário: `AUTH_SECRET`, `MONGODB_URI` (Upstash opcional)
 - `lib/auth.config.js` separado do `lib/auth.js` para compatibilidade Edge Runtime
 
@@ -47,7 +47,7 @@ Settings (admin-only):
 # Architecture Decisions
 - Stack: Next.js (App Router) + MongoDB + NextAuth v5 — JS/JSX apenas, sem TypeScript
 - Auth: JWT strategy, access token 15min, argon2id para senhas
-- **middleware.js usa `lib/auth.config.js` (sem argon2) — Edge Runtime compatível**
+- **`proxy.js` usa `lib/auth.config.js` (sem argon2) — Edge Runtime compatível (Next.js 16: middleware → proxy)**
 - Rate limiting: Upstash Redis (login 5/15m, register 3/1h, api 60/1m); null em dev sem Redis
 - Validação: Zod em todo Route Handler sem exceção
 - Soft delete: `isActive: false` em usuários (nunca hard delete)
