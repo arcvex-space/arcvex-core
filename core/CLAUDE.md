@@ -2,27 +2,19 @@
 Engine do Arcvex. Lógica estrutural — sem regras de negócio.
 
 # Responsibilities
-- `auth/` — config NextAuth (implementado em `lib/auth.js`)
-- `modules/` — loader, registry em memória
 - `events/` — EventBus singleton
+- `modules/` — loader, registry, installer, validator
 - `permissions/` — motor RBAC
 
 # Current State
-**Fase 2 completa:**
-- `events/bus.js` — EventBus (emitEvent, onEvent, onceEvent)
-- `modules/registry.js` — Map em memória de módulos
-- `modules/loader.js` — carrega módulos habilitados do banco no boot
-- `permissions/check.js` — hasPermission, requirePermission
-- `permissions/registry.js` — Map de permissões por módulo
+**Fases 2 e 3 completas.**
+- `events/bus.js` · `modules/registry.js` · `modules/loader.js` · `permissions/check.js` · `permissions/registry.js` — Fase 2
+- `modules/installer.js` · `modules/validator.js` — Fase 3
 
 # Architecture Decisions
 - Core nunca importa módulos pelo nome — apenas via registry
 - Sem side-effects no import — inicializações via funções explícitas
-- Dynamic import() para carregar módulos — nunca require()
+- Dynamic `import()` para carregar módulos — nunca `require()`
 
 # Dependencies
-- `models/Module.js` · `lib/db.js` · `core/events/bus.js`
-
-# Next Steps (Fase 3)
-- `modules/installer.js` — download + extração de módulos do marketplace
-- `modules/validator.js` — valida module.json
+`models/Module.js` · `lib/db.js` · `core/events/bus.js`

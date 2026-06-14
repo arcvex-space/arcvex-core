@@ -2,31 +2,23 @@
 Route Handlers do Core — camada HTTP fina. Sem lógica de negócio.
 
 # Responsibilities
-- `auth/` — NextAuth handlers + register + forgot/reset password
-- `users/` — CRUD + roles assignment + perfil próprio
-- `roles/` — CRUD com proteção de roles do sistema
-- `modules/` — instalar, desinstalar, toggle, config, logs
+- `auth/` — NextAuth + register + forgot/reset password + invite/accept
+- `users/` — CRUD + roles + /me + /invite + /[id]/activate
+- `roles/` — CRUD (isSystem protegido)
+- `modules/` — lista · install · uninstall · toggle · config · logs · update
+- `marketplace/` — catálogo + search + refresh
 
 # Current State
-**Fase 1 completa:** api/auth, api/users, api/roles.
-**Fase 2 completa:**
-- `modules/route.js` — GET lista, POST instala (409 se duplicado)
-- `modules/[id]/route.js` — DELETE desinstala (verifica dependentes)
-- `modules/[id]/toggle/route.js` — PATCH habilita/desabilita
-- `modules/[id]/config/route.js` — PATCH atualiza config
-- `modules/[id]/logs/route.js` — GET 50 últimos logs
+**Fases 1, 2 e 3 completas.**
+Todos os endpoints seguem: `auth()` → Zod → `connectDB()` → operação → resposta
+Rate limit em endpoints de módulos e marketplace (`getApiLimiter` por userId)
 
 # Architecture Decisions
-- Todo handler: `auth()` → Zod → `connectDB()` → operação → resposta
 - `{ success, data, meta }` / `{ success, error: { code, message, field } }`
-- Todos endpoints de módulos exigem admin (`isAdmin`)
-- `emitEvent` chamado após cada operação de módulo bem-sucedida
-- ModuleLog criado em toda operação de módulo
+- `isAdmin()` exigido em todos os endpoints de gestão
+- `emitEvent` após cada operação de módulo bem-sucedida
+- `ModuleLog` criado em toda operação de módulo
+- `await params` obrigatório em rotas dinâmicas (Next.js 16)
 
 # Dependencies
-- `lib/auth.js` · `lib/db.js` · `lib/validations.js` · `lib/api-helpers.js`
-- `models/Module.js` · `models/ModuleLog.js` · `core/events/bus.js`
-
-# Next Steps (Fase 3)
-- `api/marketplace/*` — catálogo e instalação via registry remoto
-- `api/modules/[id]/update` — atualizar versão
+`lib/auth.js` · `lib/db.js` · `lib/validations.js` · `lib/api-helpers.js` · `models/` · `core/events/bus.js` · `core/modules/installer.js`

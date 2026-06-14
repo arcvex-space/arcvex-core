@@ -1,22 +1,13 @@
 # Purpose
-Config NextAuth v5 e helpers de sessão — implementados em `lib/auth.js` e `lib/auth.config.js`.
-
-# Responsibilities
-- Provider Credentials (email + senha argon2id)
-- JWT callbacks: injeta `id` e `roles` no token
-- `lib/auth.config.js` separado para compatibilidade Edge Runtime
+Config NextAuth v5 — implementada em `lib/auth.js` e `lib/auth.config.js`.
 
 # Current State
-**Fase 1 completa.** `lib/auth.js` e `lib/auth.config.js` na raiz cobrem esta responsabilidade.
+**Fase 1 completa.** Sem código próprio nesta pasta — config vive em `lib/`.
+- `lib/auth.config.js` — Edge-safe (sem argon2), usado por `proxy.js`
+- `lib/auth.js` — completo (argon2id), usado por Route Handlers e Server Components
+- Bug crítico resolvido: `Role` model importado antes de `populate('roles')` no `authorize`
 
 # Architecture Decisions
 - JWT strategy, maxAge 15min
-- argon2id — NUNCA bcrypt
-- JWT payload: `{ id, email, roles }` — sem dados sensíveis
-- middleware.js usa `lib/auth.config.js` (sem argon2) — Edge Runtime seguro
-
-# Dependencies
-- `next-auth@beta` · `lib/db.js` · `models/User.js` · `lib/ratelimit.js` · `lib/crypto.js`
-
-# Next Steps (Fase 2+)
-- Mover config para `core/auth/config.js` se necessário
+- Payload JWT: `{ id, email, roles }` — sem dados sensíveis
+- Split auth config obrigatório para Edge Runtime (proxy.js não pode importar argon2)

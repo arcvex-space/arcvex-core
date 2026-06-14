@@ -1,25 +1,21 @@
 # Purpose
-Rotas protegidas do Core. Layout com sidebar estática (Fase 1); dinâmica na Fase 3.
+Rotas protegidas do Core. Layout com sidebar dinâmica e logout.
 
 # Responsibilities
-- `layout.jsx` — verifica sessão + sidebar + logout
-- `/dashboard` — home com stats
-- `/settings/users` · `/settings/roles` — gestão (admin)
-- `/settings/modules` — gestão de módulos (pendente Fase 3 UI)
+- `layout.jsx` — verifica sessão + sidebar + módulos ativos + logout
+- `/dashboard` — stats reais (usuários, roles, módulos) + activity feed
+- `/settings/users` · `/settings/roles` · `/settings/modules` — gestão admin
+- `/marketplace` — catálogo de módulos com busca, filtro e instalação
 
 # Current State
-**Fase 1 completa.** Sidebar estática com badges "Fase 2"/"Fase 3".
-API de módulos implementada (Fase 2), mas UI `/settings/modules` ainda pendente.
+**Fases 1, 2 e 3 completas.**
+- Sidebar carrega itens de menu dinamicamente via `Module.find({ enabled: true })`
+- `/marketplace`: browse, filtro por categoria, busca local, botão instalar, refresh cache
 
 # Architecture Decisions
 - `layout.jsx` é Server Component
-- Settings verificam `isAdmin(session)` antes de renderizar
+- `isAdmin(session)` guarda todas as rotas de settings e marketplace
 - Logout via Server Action (`signOut`)
 
 # Dependencies
-- `lib/auth.js` · `lib/api-helpers.js`
-
-# Next Steps (Fase 3)
-- `/settings/modules` — UI de instalação/remoção de módulos
-- Sidebar dinâmica via module registry
-- `/marketplace` — catálogo
+`lib/auth.js` · `lib/api-helpers.js` · `models/Module.js`
