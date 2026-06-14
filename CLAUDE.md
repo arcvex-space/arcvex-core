@@ -50,9 +50,11 @@ API Routes:
 - `next` · `react` · `next-auth@beta` · `mongoose` · `argon2` · `zod`
 - `@upstash/ratelimit` · `@upstash/redis` · `tailwindcss`
 
-# Next Steps (Fase 3)
-- `core/modules/installer.js` — download zip do marketplace
-- `app/api/marketplace/*` — catálogo remoto
-- `/marketplace` + `/settings/modules` — UI de módulos
-- Sidebar dinâmica via module registry
-- Email delivery real (forgot-password atualmente: console.log)
+# Pendências Adiadas (retomar antes da Fase 4)
+- **Email delivery**: forgot-password e convite usam `console.log`. Integrar provedor (Resend, SendGrid ou Nodemailer) e substituir os dois `console.log` em `app/api/auth/forgot-password/route.js` e `app/api/users/invite/route.js`
+- **REGISTRY_URL**: definir `REGISTRY_URL=https://raw.githubusercontent.com/arcvex-space/arcvex-registry/main/registry.json` no `.env.local` (e `.env.example`). Sem isso `fetchRegistry()` retorna `[]` e o marketplace fica vazio. Requer o repo `arcvex-registry` público no GitHub.
+
+# Next Steps (Fase 4)
+- Criar repositório `arcvex-space/module-crm`
+- Seguir estrutura padrão em `docs/SDK.md`
+- Adicionar entrada no `arcvex-registry/registry.json` após publicar release
