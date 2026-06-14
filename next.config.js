@@ -23,6 +23,12 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   serverExternalPackages: ['argon2', '@upstash/redis', '@upstash/ratelimit'],
+  experimental: {
+    turbo: {
+      // Expande o root para modules-app/ — permite symlinks para módulos externos
+      root: '../',
+    },
+  },
   async headers() {
     return [
       {
