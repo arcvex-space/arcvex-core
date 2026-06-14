@@ -23,15 +23,6 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   serverExternalPackages: ['argon2', '@upstash/redis', '@upstash/ratelimit'],
-  experimental: {
-    // Permite que webpack processe arquivos fora do project root (módulos instalados via symlink)
-    externalDir: true,
-  },
-  webpack(config) {
-    // Resolve symlinks pelo caminho real — necessário para módulos fora de core/
-    config.resolve.symlinks = false
-    return config
-  },
   async headers() {
     return [
       {
