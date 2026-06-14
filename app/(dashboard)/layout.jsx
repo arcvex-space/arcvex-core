@@ -2,6 +2,22 @@ import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { signOut } from '@/lib/auth'
+import { connectDB } from '@/lib/db'
+
+async function getModuleMenuItems() {
+  try {
+    await connectDB()
+    const { default: Module } = await import('@/models/Module')
+    const mods = await Module.find({ enabled: true }).lean()
+    return mods.map(m => ({
+      href: `/modules/${m.id}`,
+      label: m.name,
+      moduleId: m.id,
+    }))
+  } catch {
+    return []
+  }
+}
 
 export default async function DashboardLayout({ children }) {
   const session = await auth()
@@ -10,6 +26,8 @@ export default async function DashboardLayout({ children }) {
   const isAdmin = session.user.roles?.some(
     r => r.name === 'admin' || r.permissions?.includes('*')
   )
+
+  const moduleItems = await getModuleMenuItems()
 
   return (
     <div className="flex min-h-screen bg-[#09090b]">
@@ -46,6 +64,16 @@ export default async function DashboardLayout({ children }) {
               <NavItem href="/settings/roles" label="Roles" />
               <NavItem href="/settings/modules" label="Módulos" />
               <NavItem href="/marketplace" label="Marketplace" badge="Fase 3" />
+            </>
+          )}
+          {moduleItems.length > 0 && (
+            <>
+              <div className="pt-3 pb-1 px-2 text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
+                Módulos
+              </div>
+              {moduleItems.map(item => (
+                <NavItem key={item.moduleId} href={item.href} label={item.label} />
+              ))}
             </>
           )}
         </nav>

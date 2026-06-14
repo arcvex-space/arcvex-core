@@ -1,0 +1,19 @@
+{
+  "id": "example",
+  "name": "Módulo de Exemplo",
+  "version": "0.1.0",
+  "minCoreVersion": "0.2.0",
+  "author": "arcvex-space",
+  "description": "Módulo de exemplo para demonstrar o sistema de módulos do Arcvex.",
+  "icon": null,
+  "category": "exemplo",
+  "tags": ["exemplo", "demo"],
+  "dependencies": [],
+  "permissions": ["example:view"],
+  "emits": ["example:ping"],
+  "listens": ["core:module:installed"],
+  "routes": ["/modules/example"],
+  "menuItems": [
+    { "label": "Exemplo", "icon": "star", "path": "/modules/example", "order": 99 }
+  ]
+}

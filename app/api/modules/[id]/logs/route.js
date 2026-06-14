@@ -1,15 +1,26 @@
 import { auth } from '@/lib/auth'
 import { connectDB } from '@/lib/db'
-import { ok, unauthorized, forbidden, isAdmin } from '@/lib/api-helpers'
+import { ok, unauthorized, forbidden, isAdmin, rateLimited } from '@/lib/api-helpers'
+import { hasPermission } from '@/core/permissions/check'
+import { checkRateLimit, getApiLimiter } from '@/lib/ratelimit'
+import { bootPermissions } from '@/lib/boot'
 
 export async function GET(request, { params }) {
   const session = await auth()
   if (!session) return unauthorized()
-  if (!isAdmin(session)) return forbidden()
+  if (!hasPermission(session, 'modules:manage') && !isAdmin(session)) return forbidden()
+
+  try {
+    await checkRateLimit(getApiLimiter, `api:${session.user.id}`)
+  } catch (e) {
+    return rateLimited(e.retryAfter)
+  }
 
   const { id } = params
 
   await connectDB()
+  bootPermissions()
+
   const { default: ModuleLog } = await import('@/models/ModuleLog')
 
   const logs = await ModuleLog.find({ moduleId: id })

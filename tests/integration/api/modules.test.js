@@ -33,6 +33,20 @@ vi.mock('@/core/events/bus', () => ({
   emitEvent: vi.fn(),
 }))
 
+vi.mock('@/lib/ratelimit', () => ({
+  checkRateLimit: vi.fn(),
+  getApiLimiter: vi.fn(),
+}))
+
+vi.mock('@/core/permissions/check', () => ({
+  hasPermission: vi.fn().mockReturnValue(false),
+  requirePermission: vi.fn(),
+}))
+
+vi.mock('@/lib/boot', () => ({
+  bootPermissions: vi.fn(),
+}))
+
 import { auth } from '@/lib/auth'
 import { emitEvent } from '@/core/events/bus'
 import { GET, POST } from '@/app/api/modules/route'

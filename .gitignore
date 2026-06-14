@@ -15,6 +15,9 @@ node_modules/
 modules/*/
 !modules/.gitkeep
 !modules/CLAUDE.md
+# Módulo de exemplo faz parte do codebase
+!modules/example/
+!modules/example/**
 
 # OS
 .DS_Store
