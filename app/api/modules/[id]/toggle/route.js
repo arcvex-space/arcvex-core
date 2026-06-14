@@ -6,6 +6,7 @@ import { hasPermission } from '@/core/permissions/check'
 import { emitEvent } from '@/core/events/bus'
 import { checkRateLimit, getApiLimiter } from '@/lib/ratelimit'
 import { bootPermissions } from '@/lib/boot'
+import { mountModulePages, unmountModulePages } from '@/core/modules/pages'
 
 export async function PATCH(request, { params }) {
   const session = await auth()
@@ -51,6 +52,12 @@ export async function PATCH(request, { params }) {
   })
 
   emitEvent(event, { moduleId: id, enabled, by: session.user.id })
+
+  if (enabled) {
+    await mountModulePages(id).catch(e => console.error('[arcvex] mount pages:', e.message))
+  } else {
+    await unmountModulePages(id).catch(e => console.error('[arcvex] unmount pages:', e.message))
+  }
 
   return ok(mod.toJSON())
 }

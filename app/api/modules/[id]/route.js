@@ -5,6 +5,7 @@ import { hasPermission } from '@/core/permissions/check'
 import { emitEvent } from '@/core/events/bus'
 import { checkRateLimit, getApiLimiter } from '@/lib/ratelimit'
 import { bootPermissions } from '@/lib/boot'
+import { unmountModulePages } from '@/core/modules/pages'
 
 export async function DELETE(request, { params }) {
   const session = await auth()
@@ -44,6 +45,8 @@ export async function DELETE(request, { params }) {
   })
 
   emitEvent('core:module:uninstalled', { moduleId: id, by: session.user.id })
+
+  await unmountModulePages(id).catch(e => console.error('[arcvex] unmount pages:', e.message))
 
   return ok({ id })
 }

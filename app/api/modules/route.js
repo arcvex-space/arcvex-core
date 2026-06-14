@@ -6,6 +6,7 @@ import { hasPermission } from '@/core/permissions/check'
 import { emitEvent } from '@/core/events/bus'
 import { checkRateLimit, getApiLimiter } from '@/lib/ratelimit'
 import { bootPermissions } from '@/lib/boot'
+import { mountModulePages } from '@/core/modules/pages'
 
 export async function GET() {
   const session = await auth()
@@ -76,6 +77,8 @@ export async function POST(request) {
   })
 
   emitEvent('core:module:installed', { moduleId: id, version, by: session.user.id })
+
+  await mountModulePages(id).catch(e => console.error('[arcvex] mount pages:', e.message))
 
   return created(mod.toJSON())
 }
