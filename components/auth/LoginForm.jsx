@@ -10,6 +10,9 @@ export default function LoginForm() {
   const params = useSearchParams()
   const callbackUrl = params.get('callbackUrl') || '/dashboard'
 
+  const reset = params.get('reset')
+  const invited = params.get('invited')
+
   const [form, setForm] = useState({ email: '', password: '' })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -43,6 +46,16 @@ export default function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      {reset && (
+        <div className="bg-green-900/20 border border-green-500/30 rounded-xl px-3.5 py-2.5 text-green-400 text-sm">
+          Senha redefinida com sucesso. Faça login.
+        </div>
+      )}
+      {invited && (
+        <div className="bg-green-900/20 border border-green-500/30 rounded-xl px-3.5 py-2.5 text-green-400 text-sm">
+          Conta ativada com sucesso. Faça login.
+        </div>
+      )}
       <div>
         <label className="block text-xs font-medium text-zinc-400 mb-1.5">Email</label>
         <input
