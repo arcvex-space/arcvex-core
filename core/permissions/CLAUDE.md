@@ -1,22 +1,23 @@
 # Purpose
-Motor RBAC — verifica se usuário tem permissão para uma ação.
+Motor RBAC — verifica e registra permissões granulares por módulo.
 
 # Responsibilities
-- `check.js`: `hasPermission(session, 'perm:key')` usado em Route Handlers
+- `check.js`: `hasPermission(session, permKey)` e `requirePermission(session, permKey)`
 - `registry.js`: Map em memória `permissionKey → moduleId`
 
 # Current State
-**Não implementado — Fase 2.**
-Na Fase 1, verificação de admin é feita inline nos Route Handlers via role name.
+**Fase 2 completa:** ambos os arquivos implementados e testados.
+- `hasPermission`: null session → false; `permissions:['*']` → true; else checa lista
+- `requirePermission`: lança `Response 403` e emite `core:permission:denied` se negado
+- `registry.js`: `registerPermission`, `getPermissionOwner`, `getAllPermissions`, `clearPermissions`
 
 # Architecture Decisions
-- Role `admin` com `permissions: ['*']` sempre retorna true
-- `hasPermission` lança `Response 403` automaticamente se sem permissão
-- Nunca comparar role pelo nome (`if role === 'admin'`) — usar permissões
-- Não revelar qual permissão faltou na resposta 403
+- Role com `permissions: ['*']` sempre retorna true (admin total)
+- `requirePermission` emite evento antes de lançar
+- Payload do evento: `{ userId, permKey }` — não revela detalhes extras
 
 # Dependencies
-- `models/Role.js` · `lib/auth.js`
+- `core/events/bus.js`
 
-# Next Steps
-- Fase 2: criar `core/permissions/check.js` e `core/permissions/registry.js`
+# Next Steps (Fase 3)
+- Integrar `registerPermission` no loader ao inicializar módulos

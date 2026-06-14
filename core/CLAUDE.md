@@ -1,24 +1,28 @@
 # Purpose
-Engine do Arcvex. Contém apenas lógica estrutural — sem regras de negócio.
+Engine do Arcvex. Lógica estrutural — sem regras de negócio.
 
 # Responsibilities
-- `auth/` — config NextAuth e helpers de sessão
-- `modules/` — loader, registry em memória, installer (Fase 2)
-- `events/` — EventBus singleton (Fase 2)
-- `permissions/` — motor RBAC, `hasPermission()` (Fase 2)
+- `auth/` — config NextAuth (implementado em `lib/auth.js`)
+- `modules/` — loader, registry em memória
+- `events/` — EventBus singleton
+- `permissions/` — motor RBAC
 
 # Current State
-Fase 1: diretórios criados com CLAUDE.md. Nenhum código implementado ainda.
-Fase 2 implementará todos os subdiretórios.
+**Fase 2 completa:**
+- `events/bus.js` — EventBus (emitEvent, onEvent, onceEvent)
+- `modules/registry.js` — Map em memória de módulos
+- `modules/loader.js` — carrega módulos habilitados do banco no boot
+- `permissions/check.js` — hasPermission, requirePermission
+- `permissions/registry.js` — Map de permissões por módulo
 
 # Architecture Decisions
 - Core nunca importa módulos pelo nome — apenas via registry
-- Exports limpos por `index.js` em cada subdiretório
 - Sem side-effects no import — inicializações via funções explícitas
+- Dynamic import() para carregar módulos — nunca require()
 
 # Dependencies
-Interno: nenhum ainda.
-Externo: `next-auth@beta` (core/auth), `@upstash/redis` (Fase 2)
+- `models/Module.js` · `lib/db.js` · `core/events/bus.js`
 
-# Next Steps
-- Fase 2: implementar `core/events/bus.js`, `core/modules/loader.js`, `core/permissions/check.js`
+# Next Steps (Fase 3)
+- `modules/installer.js` — download + extração de módulos do marketplace
+- `modules/validator.js` — valida module.json

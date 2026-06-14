@@ -1,0 +1,38 @@
+import { auth } from '@/lib/auth'
+import { connectDB } from '@/lib/db'
+import { ok, err, unauthorized, forbidden, isAdmin } from '@/lib/api-helpers'
+import { emitEvent } from '@/core/events/bus'
+
+export async function DELETE(request, { params }) {
+  const session = await auth()
+  if (!session) return unauthorized()
+  if (!isAdmin(session)) return forbidden()
+
+  const { id } = params
+
+  await connectDB()
+  const { default: Module } = await import('@/models/Module')
+  const { default: ModuleLog } = await import('@/models/ModuleLog')
+
+  const mod = await Module.findOne({ id })
+  if (!mod) return err(404, 'MODULE_NOT_FOUND', 'Módulo não encontrado')
+
+  const dependents = await Module.find({ dependencies: id, enabled: true })
+  if (dependents.length > 0) {
+    return err(409, 'MODULE_CONFLICT', 'Outro módulo depende deste')
+  }
+
+  await Module.findOneAndDelete({ id })
+
+  await ModuleLog.create({
+    moduleId: id,
+    action: 'uninstall',
+    fromVersion: mod.version,
+    performedBy: session.user.id,
+    meta: {},
+  })
+
+  emitEvent('core:module:uninstalled', { moduleId: id, by: session.user.id })
+
+  return ok({ id })
+}

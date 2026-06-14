@@ -6,17 +6,16 @@ EventBus singleton — único canal de comunicação entre Core e módulos.
 - Garantir que módulos nunca se importem diretamente
 
 # Current State
-**Não implementado — Fase 2.**
+**Fase 2 completa:** `bus.js` implementado com EventEmitter nativo, maxListeners 100, cleanup via retorno de `onEvent`.
 
 # Architecture Decisions
 - Node.js `EventEmitter` nativo (sem lib externa)
 - `bus.setMaxListeners(100)` para suportar muitos módulos
 - Namespace: `[moduleId]:[recurso]:[ação]` — `core:*` reservado
-- Handlers devem ser idempotentes e nunca lançar exceção sem try/catch
-- `onEvent` retorna função de cleanup
+- `onEvent` retorna função de cleanup `() => bus.off(name, handler)`
 
 # Dependencies
 Nenhuma dependência externa.
 
-# Next Steps
-- Fase 2: criar `core/events/bus.js`
+# Next Steps (Fase 3)
+- Persistência de eventos críticos (audit log de eventos)

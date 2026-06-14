@@ -1,14 +1,14 @@
 # Purpose
-Pasta onde módulos instalados ficam em disco. Gerenciada pelo runtime — não versionar.
+Pasta onde módulos instalados ficam em disco. Gerenciada pelo runtime.
 
 # Responsibilities
-- Armazenar código de módulos instalados via marketplace
+- Armazenar código de módulos instalados
 - Servir como destino do installer (Fase 3)
-- Permitir desenvolvimento local de módulos (copiar aqui para testar)
+- Permitir desenvolvimento local (copiar aqui para testar)
 
 # Current State
-Fase 1: pasta vazia (apenas este CLAUDE.md).
-Nenhum módulo instalado.
+**Fase 2:** pasta vazia. loader.js já carrega módulos desta pasta no boot.
+Nenhum módulo instalado ainda.
 
 # Architecture Decisions
 - Collection prefix obrigatório: `[moduleId]_[recurso]` (ex: `crm_contacts`)
@@ -16,9 +16,8 @@ Nenhum módulo instalado.
 - Sem imports diretos entre módulos — apenas EventBus
 
 # Dependencies
-- `core/modules/loader.js` (Fase 2) carrega módulos desta pasta
-- `models/Module.js` (Fase 2) registra estado dos módulos
+- `core/modules/loader.js` carrega módulos desta pasta
+- `models/Module.js` registra estado dos módulos
 
-# Next Steps
-- Fase 2: loader.js vai ler esta pasta no boot
-- Fase 4: primeiro módulo real (crm) instalado aqui
+# Next Steps (Fase 4)
+- Primeiro módulo real (crm) instalado aqui

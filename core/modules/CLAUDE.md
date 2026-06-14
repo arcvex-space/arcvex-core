@@ -1,24 +1,24 @@
 # Purpose
-Gerencia ciclo de vida dos módulos: carregamento, registro em memória, instalação.
+Gerencia ciclo de vida dos módulos: carregamento, registro em memória.
 
 # Responsibilities
-- `loader.js` — lê `modules/` no boot, inicializa módulos habilitados
+- `loader.js` — lê banco no boot, inicializa módulos habilitados via dynamic import
 - `registry.js` — Map em memória: moduleId → módulo exportado
-- `installer.js` — baixa zip, extrai, valida, registra no banco
-- `validator.js` — valida `module.json` contra schema esperado
 
 # Current State
-**Não implementado — Fase 2.**
-Diretório criado. Aguarda Fase 2 para implementação.
+**Fase 2 completa:** `loader.js` e `registry.js` implementados e testados.
+- `registry.js`: `registerModule`, `getModule`, `getAllModules`, `unregisterModule`, `isRegistered`, `clearRegistry`
+- `loader.js`: `loadModules(coreAPI)` — carrega módulos `enabled:true` do banco, chama `register(coreAPI)` se existir
 
 # Architecture Decisions
 - Dynamic `import()` para carregar módulos — nunca `require()`
-- Nunca reiniciar processo Node para carregar módulo em dev
-- Nunca carregar módulo com `enabled: false` no banco
-- coreAPI passado para `register(coreAPI)`: `{ menu, router, permissions, events }`
+- Erros de import individuais logados mas não lançados (loader não quebra)
+- Registry é singleton (módulo-level Map)
+- coreAPI passado para `register(coreAPI)`: `{ emitEvent, onEvent, registerPermission }`
 
 # Dependencies
-- `models/Module.js` (Fase 2) · `core/events/bus.js` (Fase 2)
+- `models/Module.js` · `core/events/bus.js` · `lib/db.js`
 
-# Next Steps
-- Fase 2: implementar loader.js, registry.js, installer.js
+# Next Steps (Fase 3)
+- `installer.js` — download de zip do marketplace, extração, validação
+- `validator.js` — valida `module.json` contra schema

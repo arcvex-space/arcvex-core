@@ -2,35 +2,31 @@
 Route Handlers do Core — camada HTTP fina. Sem lógica de negócio.
 
 # Responsibilities
-- `auth/[...nextauth]/` — NextAuth handlers
-- `auth/register/` · `auth/forgot-password/` · `auth/reset-password/`
+- `auth/` — NextAuth handlers + register + forgot/reset password
 - `users/` — CRUD + roles assignment + perfil próprio
 - `roles/` — CRUD com proteção de roles do sistema
+- `modules/` — instalar, desinstalar, toggle, config, logs
 
 # Current State
-**Fase 1 completa:**
-- `auth/[...nextauth]/route.js` — export GET/POST do NextAuth
-- `auth/register/route.js` — rate limit + Zod + hash + create + assign role 'user'
-- `auth/forgot-password/route.js` — sempre retorna 200 (anti-enumeration), gera UUID token
-- `auth/reset-password/route.js` — valida token + expiry, hash nova senha, limpa token
-- `users/route.js` — GET paginado (search por name/email) + POST (admin)
-- `users/me/route.js` — GET + PATCH próprio perfil
-- `users/[id]/route.js` — GET + PATCH + DELETE soft (admin, bloqueia self-delete)
-- `users/[id]/roles/route.js` — POST substitui todas as roles
-- `roles/route.js` — GET + POST (admin)
-- `roles/[id]/route.js` — GET + PATCH + DELETE (bloqueia isSystem com 403)
+**Fase 1 completa:** api/auth, api/users, api/roles.
+**Fase 2 completa:**
+- `modules/route.js` — GET lista, POST instala (409 se duplicado)
+- `modules/[id]/route.js` — DELETE desinstala (verifica dependentes)
+- `modules/[id]/toggle/route.js` — PATCH habilita/desabilita
+- `modules/[id]/config/route.js` — PATCH atualiza config
+- `modules/[id]/logs/route.js` — GET 50 últimos logs
 
 # Architecture Decisions
-- Todo handler: `auth()` → Zod parse → `connectDB()` → operação → resposta
-- Resposta sucesso: `{ success: true, data, meta }`
-- Resposta erro: `{ success: false, error: { code, message, field } }`
-- `passwordHash` NUNCA retornado (User.toJSON remove automaticamente)
-- Rate limit nos endpoints de auth; null em dev sem Upstash configurado
+- Todo handler: `auth()` → Zod → `connectDB()` → operação → resposta
+- `{ success, data, meta }` / `{ success, error: { code, message, field } }`
+- Todos endpoints de módulos exigem admin (`isAdmin`)
+- `emitEvent` chamado após cada operação de módulo bem-sucedida
+- ModuleLog criado em toda operação de módulo
 
 # Dependencies
-- `lib/auth.js` · `lib/db.js` · `lib/validations.js` · `lib/ratelimit.js` · `lib/api-helpers.js` · `models/`
+- `lib/auth.js` · `lib/db.js` · `lib/validations.js` · `lib/api-helpers.js`
+- `models/Module.js` · `models/ModuleLog.js` · `core/events/bus.js`
 
-# Next Steps (Fase 2)
-- `api/modules/*` — CRUD de módulos instalados
-- `api/marketplace/*` — catálogo (Fase 3)
-- `api/users/invite/route.js` — convite por email (Fase 6)
+# Next Steps (Fase 3)
+- `api/marketplace/*` — catálogo e instalação via registry remoto
+- `api/modules/[id]/update` — atualizar versão
