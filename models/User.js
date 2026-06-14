@@ -11,6 +11,9 @@ const UserSchema = new mongoose.Schema(
     lastLoginAt:  { type: Date, default: null },
     resetToken:         { type: String, default: null, select: false },
     resetTokenExpiresAt: { type: Date, default: null, select: false },
+    inviteToken:         { type: String, default: null, select: false },
+    inviteTokenExpiresAt: { type: Date, default: null, select: false },
+    invitedBy:           { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
   },
   { timestamps: true }
 )
@@ -20,6 +23,8 @@ UserSchema.set('toJSON', {
     delete ret.passwordHash
     delete ret.resetToken
     delete ret.resetTokenExpiresAt
+    delete ret.inviteToken
+    delete ret.inviteTokenExpiresAt
     delete ret.__v
     return ret
   },

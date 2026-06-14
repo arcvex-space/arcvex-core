@@ -63,7 +63,7 @@ export default async function DashboardLayout({ children }) {
               <NavItem href="/settings/users" label="Usuários" />
               <NavItem href="/settings/roles" label="Roles" />
               <NavItem href="/settings/modules" label="Módulos" />
-              <NavItem href="/marketplace" label="Marketplace" badge="Fase 3" />
+              <NavItem href="/marketplace" label="Marketplace" />
             </>
           )}
           {moduleItems.length > 0 && (
