@@ -27,7 +27,7 @@ export async function POST(request, { params }) {
   if (!parsed.success) return validationError(parsed.error)
 
   const { version } = parsed.data
-  const { id } = params
+  const { id } = await params
 
   await connectDB()
   bootPermissions()

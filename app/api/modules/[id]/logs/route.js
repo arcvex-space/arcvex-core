@@ -16,7 +16,7 @@ export async function GET(request, { params }) {
     return rateLimited(e.retryAfter)
   }
 
-  const { id } = params
+  const { id } = await params
 
   await connectDB()
   bootPermissions()

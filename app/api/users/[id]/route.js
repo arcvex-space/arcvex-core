@@ -13,7 +13,7 @@ export async function GET(request, { params }) {
   if (!session) return unauthorized()
   if (!isAdmin(session)) return forbidden()
 
-  const id = mongoIdSchema.safeParse(params.id)
+  const id = mongoIdSchema.safeParse((await params).id)
   if (!id.success) return notFound('Usuário')
 
   await connectDB()
@@ -28,7 +28,7 @@ export async function PATCH(request, { params }) {
   if (!session) return unauthorized()
   if (!isAdmin(session)) return forbidden()
 
-  const id = mongoIdSchema.safeParse(params.id)
+  const id = mongoIdSchema.safeParse((await params).id)
   if (!id.success) return notFound('Usuário')
 
   const body = await request.json().catch(() => null)
@@ -55,7 +55,7 @@ export async function DELETE(request, { params }) {
   if (!session) return unauthorized()
   if (!isAdmin(session)) return forbidden()
 
-  const id = mongoIdSchema.safeParse(params.id)
+  const id = mongoIdSchema.safeParse((await params).id)
   if (!id.success) return notFound('Usuário')
 
   if (id.data === session.user.id) {

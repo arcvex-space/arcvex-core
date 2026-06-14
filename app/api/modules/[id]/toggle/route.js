@@ -24,7 +24,7 @@ export async function PATCH(request, { params }) {
   const parsed = toggleModuleSchema.safeParse(body)
   if (!parsed.success) return validationError(parsed.error)
 
-  const { id } = params
+  const { id } = await params
   const { enabled } = parsed.data
 
   await connectDB()

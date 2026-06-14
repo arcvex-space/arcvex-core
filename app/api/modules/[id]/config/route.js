@@ -20,7 +20,7 @@ export async function PATCH(request, { params }) {
   const body = await request.json().catch(() => null)
   if (!body) return err(400, 'INVALID_JSON', 'Body inválido')
 
-  const { id } = params
+  const { id } = await params
 
   await connectDB()
   bootPermissions()

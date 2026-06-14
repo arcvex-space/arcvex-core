@@ -8,7 +8,7 @@ export async function POST(request, { params }) {
   if (!session) return unauthorized()
   if (!isAdmin(session)) return forbidden()
 
-  const id = mongoIdSchema.safeParse(params.id)
+  const id = mongoIdSchema.safeParse((await params).id)
   if (!id.success) return notFound('Usuário')
 
   const body = await request.json().catch(() => null)
