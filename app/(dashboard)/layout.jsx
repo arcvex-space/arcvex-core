@@ -44,7 +44,7 @@ export default async function DashboardLayout({ children }) {
               </div>
               <NavItem href="/settings/users" label="Usuários" />
               <NavItem href="/settings/roles" label="Roles" />
-              <NavItem href="/settings/modules" label="Módulos" badge="Fase 2" />
+              <NavItem href="/settings/modules" label="Módulos" />
               <NavItem href="/marketplace" label="Marketplace" badge="Fase 3" />
             </>
           )}

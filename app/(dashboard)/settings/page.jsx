@@ -12,7 +12,7 @@ export default async function SettingsPage() {
   const items = [
     { href: '/settings/users', label: 'Usuários', desc: 'Gerencie contas e acesso' },
     { href: '/settings/roles', label: 'Roles', desc: 'Permissões e cargos' },
-    { href: '/settings/modules', label: 'Módulos', desc: 'Módulos instalados', badge: 'Fase 2' },
+    { href: '/settings/modules', label: 'Módulos', desc: 'Módulos instalados' },
   ]
 
   return (
