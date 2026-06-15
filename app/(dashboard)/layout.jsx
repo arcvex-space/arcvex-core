@@ -4,11 +4,16 @@ import Link from 'next/link'
 import { signOut } from '@/lib/auth'
 import { connectDB } from '@/lib/db'
 
-async function getModuleMenuItems() {
+async function getModuleMenuItems(userId) {
   try {
     await connectDB()
-    const { default: Module } = await import('@/models/Module')
-    const mods = await Module.find({ enabled: true }).lean()
+    const [{ default: UserModule }, { default: Module }] = await Promise.all([
+      import('@/models/UserModule'),
+      import('@/models/Module'),
+    ])
+    const userModules = await UserModule.find({ userId }).lean()
+    const moduleIds   = userModules.map(m => m.moduleId)
+    const mods        = await Module.find({ id: { $in: moduleIds } }).lean()
     return mods.map(m => ({
       href: `/${m.id}`,
       label: m.name,
@@ -27,7 +32,7 @@ export default async function DashboardLayout({ children }) {
     r => r.name === 'admin' || r.permissions?.includes('*')
   )
 
-  const moduleItems = await getModuleMenuItems()
+  const moduleItems = await getModuleMenuItems(session.user.id)
 
   return (
     <div className="flex min-h-screen bg-[#09090b]">
@@ -55,6 +60,7 @@ export default async function DashboardLayout({ children }) {
 
         <nav className="flex-1 p-3 space-y-0.5">
           <NavItem href="/dashboard" label="Dashboard" />
+          <NavItem href="/marketplace" label="Marketplace" />
           {isAdmin && (
             <>
               <div className="pt-3 pb-1 px-2 text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
@@ -63,7 +69,6 @@ export default async function DashboardLayout({ children }) {
               <NavItem href="/settings/users" label="Usuários" />
               <NavItem href="/settings/roles" label="Roles" />
               <NavItem href="/settings/modules" label="Módulos" />
-              <NavItem href="/marketplace" label="Marketplace" />
             </>
           )}
           {moduleItems.length > 0 && (

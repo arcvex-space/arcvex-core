@@ -53,7 +53,7 @@ function ModuleCard({ mod, onInstall, installing }) {
             Instalado {mod.installedVersion && `(v${mod.installedVersion})`}
           </span>
         ) : (
-          <button
+              <button
             onClick={() => onInstall(mod.id, mod.version)}
             disabled={installing === mod.id}
             className="w-full py-2 px-4 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-medium rounded-lg transition-colors"
@@ -103,7 +103,7 @@ export default function MarketplacePage() {
   const handleInstall = async (moduleId, version) => {
     setInstalling(moduleId)
     try {
-      const res = await fetch('/api/modules', {
+      const res = await fetch('/api/user-modules', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: moduleId, version }),
