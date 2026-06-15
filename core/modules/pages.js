@@ -1,8 +1,8 @@
 import path from 'node:path'
 import fs   from 'node:fs/promises'
 
-const DASHBOARD = path.join(process.cwd(), 'app', '(dashboard)')
-const API_DIR   = path.join(process.cwd(), 'app', 'api')
+const DASHBOARD = path.join(process.cwd(), 'app', '(dashboard)', '(installed)')
+const API_DIR   = path.join(process.cwd(), 'app', 'api', '(installed)')
 const MODULES   = path.join(process.cwd(), 'modules')
 
 const pageStub = (moduleId, importPath) =>
