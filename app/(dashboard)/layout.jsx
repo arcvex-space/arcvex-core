@@ -97,7 +97,7 @@ export default async function DashboardLayout({ children }) {
       </aside>
 
       {/* Content */}
-      <main className="flex-1 min-w-0 overflow-auto">
+      <main className="flex-1 min-w-0 overflow-auto bg-white">
         {children}
       </main>
     </div>
