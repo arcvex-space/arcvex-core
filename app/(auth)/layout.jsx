@@ -6,7 +6,7 @@ export default async function AuthLayout({ children }) {
   if (session) redirect('/dashboard')
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#09090b] text-[#e4e4e8] px-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#09090b] px-4">
       <div className="w-full max-w-sm">
         <div className="flex justify-center mb-8">
           <div className="flex items-center gap-2.5">

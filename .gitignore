@@ -24,10 +24,9 @@ modules/*/package-lock.json
 modules/*/yarn.lock
 modules/*/pnpm-lock.yaml
 
-# Stubs auto-gerados por mountModulePages — apenas subpastas dos módulos
-# (o layout.jsx fixo do route group fica rastreado)
-app/(dashboard)/(installed)/*/
-app/api/(installed)/*/
+# Stubs auto-gerados por mountModulePages (route groups)
+app/(dashboard)/(installed)/
+app/api/(installed)/
 
 # OS
 .DS_Store

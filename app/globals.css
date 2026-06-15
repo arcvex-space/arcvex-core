@@ -1,6 +1,15 @@
 @import "tailwindcss";
 @source "../modules/**/*.{js,jsx}";
 
+/* Placeholders e bordas default não devem herdar currentColor do tema do core
+   — caso contrário ficam ilegíveis quando módulos usam fundos claros. */
+@layer base {
+  ::placeholder {
+    color: rgb(148 163 184); /* slate-400 — visível em fundos claros e escuros */
+    opacity: 1;
+  }
+}
+
 :root {
   --kn-brand-primary: #6366f1;
   --kn-brand-action: #4f46e5;

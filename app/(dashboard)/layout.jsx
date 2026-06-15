@@ -32,7 +32,7 @@ export default async function DashboardLayout({ children }) {
   return (
     <div className="flex min-h-screen bg-[#09090b]">
       {/* Sidebar */}
-      <aside className="w-60 shrink-0 border-r border-white/5 bg-[#111113] text-[#e4e4e8] flex flex-col">
+      <aside className="w-60 shrink-0 border-r border-white/5 bg-[#111113] flex flex-col">
         <div className="p-4 border-b border-white/5">
           <Link href="/dashboard" className="flex items-center gap-2">
             <svg width="28" height="28" viewBox="0 0 80 80" fill="none">
@@ -97,7 +97,7 @@ export default async function DashboardLayout({ children }) {
       </aside>
 
       {/* Content */}
-      <main className="flex-1 min-w-0 overflow-auto text-[#e4e4e8]">
+      <main className="flex-1 min-w-0 overflow-auto">
         {children}
       </main>
     </div>
