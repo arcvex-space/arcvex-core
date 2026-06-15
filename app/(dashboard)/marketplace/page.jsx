@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { useSession } from 'next-auth/react'
 
 function CategoryBadge({ category }) {
   const colors = {
@@ -67,6 +68,7 @@ function ModuleCard({ mod, onInstall, installing }) {
 }
 
 export default function MarketplacePage() {
+  const { update: updateSession } = useSession()
   const [modules, setModules] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -110,6 +112,10 @@ export default function MarketplacePage() {
       })
       const json = await res.json()
       if (!json.success) throw new Error(json.error?.message ?? 'Falha na instalação')
+      // Atualizar JWT para refletir as novas permissões imediatamente
+      if (json.data?.grantedPermissions?.length > 0) {
+        await updateSession({ grantedPermissions: json.data.grantedPermissions })
+      }
       showToast('Módulo instalado com sucesso!')
       fetchModules()
     } catch (e) {

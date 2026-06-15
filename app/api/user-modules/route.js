@@ -5,6 +5,17 @@ import { ok, created, err, unauthorized, validationError, rateLimited } from '@/
 import { checkRateLimit, getApiLimiter } from '@/lib/ratelimit'
 import { mountModulePages } from '@/core/modules/pages'
 import { installFromRegistry } from '@/core/modules/installer'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+
+async function getModulePermissions(moduleId) {
+  try {
+    const raw = await readFile(join(process.cwd(), 'modules', moduleId, 'module.json'), 'utf-8')
+    return JSON.parse(raw).permissions ?? []
+  } catch {
+    return []
+  }
+}
 
 export async function GET() {
   const session = await auth()
@@ -75,8 +86,18 @@ export async function POST(request) {
     }
   }
 
-  const userModule = await UserModule.create({ userId: session.user.id, moduleId: id })
-  const mod = await Module.findOne({ id }).lean()
+  const [userModule, permissions] = await Promise.all([
+    UserModule.create({ userId: session.user.id, moduleId: id }),
+    getModulePermissions(id),
+  ])
 
-  return created({ ...mod, installedAt: userModule.createdAt })
+  if (permissions.length > 0) {
+    const { default: User } = await import('@/models/User')
+    await User.findByIdAndUpdate(session.user.id, {
+      $addToSet: { grantedPermissions: { $each: permissions } },
+    })
+  }
+
+  const mod = await Module.findOne({ id }).lean()
+  return created({ ...mod, installedAt: userModule.createdAt, grantedPermissions: permissions })
 }

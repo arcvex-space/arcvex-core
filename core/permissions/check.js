@@ -8,7 +8,8 @@ export function hasPermission(session, permKey) {
     if (perms.includes('*')) return true
     if (perms.includes(permKey)) return true
   }
-  return false
+  const granted = session?.user?.grantedPermissions ?? []
+  return granted.includes(permKey)
 }
 
 export function requirePermission(session, permKey) {
