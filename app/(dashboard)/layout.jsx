@@ -10,7 +10,7 @@ async function getModuleMenuItems() {
     const { default: Module } = await import('@/models/Module')
     const mods = await Module.find({ enabled: true }).lean()
     return mods.map(m => ({
-      href: `/modules/${m.id}`,
+      href: `/${m.id}`,
       label: m.name,
       moduleId: m.id,
     }))
@@ -97,7 +97,7 @@ export default async function DashboardLayout({ children }) {
       </aside>
 
       {/* Content */}
-      <main className="flex-1 min-w-0 overflow-auto bg-white">
+      <main className="flex-1 min-w-0 overflow-auto">
         {children}
       </main>
     </div>

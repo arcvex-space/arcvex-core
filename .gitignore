@@ -12,12 +12,17 @@ node_modules/
 .env.production
 
 # Módulos instalados (gerenciados pelo runtime)
-modules/*/
-!modules/.gitkeep
-!modules/CLAUDE.md
-# Módulo de exemplo faz parte do codebase
-!modules/example/
-!modules/example/**
+# Ignoramos apenas artefatos de build dos módulos — os fontes precisam ficar
+# visíveis para o Tailwind v4 escanear classes utilizadas em runtime.
+modules/*/node_modules/
+modules/*/.next/
+modules/*/dist/
+modules/*/build/
+modules/*/coverage/
+modules/*/.turbo/
+modules/*/package-lock.json
+modules/*/yarn.lock
+modules/*/pnpm-lock.yaml
 
 # OS
 .DS_Store
