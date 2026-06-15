@@ -7,6 +7,7 @@ import { emitEvent } from '@/core/events/bus'
 import { checkRateLimit, getApiLimiter } from '@/lib/ratelimit'
 import { bootPermissions } from '@/lib/boot'
 import { mountModulePages } from '@/core/modules/pages'
+import { installFromRegistry } from '@/core/modules/installer'
 
 export async function GET() {
   const session = await auth()
@@ -45,40 +46,14 @@ export async function POST(request) {
   const parsed = installModuleSchema.safeParse(body)
   if (!parsed.success) return validationError(parsed.error)
 
-  const { id, version, name, author, description, icon, category, dependencies, permissions } = parsed.data
+  const { id, version } = parsed.data
 
-  await connectDB()
-  bootPermissions()
-
-  const { default: Module } = await import('@/models/Module')
-  const { default: ModuleLog } = await import('@/models/ModuleLog')
-
-  const existing = await Module.findOne({ id })
-  if (existing) return err(409, 'MODULE_CONFLICT', 'Módulo já instalado', 'id')
-
-  const mod = await Module.create({
-    id,
-    version,
-    name: name ?? id,
-    author: author ?? 'unknown',
-    description: description ?? '',
-    icon: icon ?? null,
-    category: category ?? 'outros',
-    dependencies: dependencies ?? [],
-    permissions: permissions ?? [],
-  })
-
-  await ModuleLog.create({
-    moduleId: id,
-    action: 'install',
-    toVersion: version,
-    performedBy: session.user.id,
-    meta: {},
-  })
-
-  emitEvent('core:module:installed', { moduleId: id, version, by: session.user.id })
-
-  await mountModulePages(id).catch(e => console.error('[arcvex] mount pages:', e.message))
-
-  return created(mod.toJSON())
+  try {
+    const mod = await installFromRegistry(id, version, session.user.id)
+    await mountModulePages(id).catch(e => console.error('[arcvex] mount pages:', e.message))
+    return created(mod.toJSON())
+  } catch (e) {
+    const status = { MODULE_NOT_FOUND: 404, MODULE_CONFLICT: 409, MISSING_DEPENDENCY: 422, INCOMPATIBLE_VERSION: 422, DOWNLOAD_FAILED: 502 }
+    return err(status[e.code] ?? 500, e.code ?? 'INSTALL_FAILED', e.message ?? 'Falha na instalação')
+  }
 }
