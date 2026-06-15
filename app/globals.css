@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../modules";
 
 :root {
   --kn-brand-primary: #6366f1;
