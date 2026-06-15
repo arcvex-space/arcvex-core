@@ -1,3 +1,7 @@
 export default function InstalledModuleLayout({ children }) {
-  return <div className="text-slate-900">{children}</div>
+  return (
+    <div style={{ color: 'initial', background: 'initial' }}>
+      {children}
+    </div>
+  )
 }
